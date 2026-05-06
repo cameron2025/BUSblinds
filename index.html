@@ -45,7 +45,7 @@
     min-width: 70px;
     height: 80%;
     margin-left: 5%;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     font-weight: bold;
@@ -67,6 +67,7 @@
     margin-left: 5%;
     transition: color 0.3s ease;
     font-size: 0.9em; /* smaller on mobile */
+    color: gray;
   }
 
   .route-code-display {
@@ -151,7 +152,7 @@
 <div class="blind-container" id="blind">
   <div class="route-number" id="routeNumber">26</div>
   <div class="destination">
-    <div class="scrolling-text" id="destinationText">Welcome to Bus Station</div>
+    <div class="scrolling-text" id="destinationText">Not In Service</div>
   </div>
 </div>
 
@@ -164,42 +165,69 @@
 
 <script>
 const routes = [
-  { code: "122", number: "26", color: "#a868c5", destination: "Southwell, Via... Burton joyce.. loudham.. and NTU brackenhurst campus"},
-  { code: "123", number: "26A", color: "#a868c5", destination: "Southwell, NTU Campus" },
- { code: "124", number: "24", color: "#a868c5", destination: "City, King st"},
-  { code: "145", number: "71B", color: "#FFD700", destination: "Bulwell, via Basford College Campus" },
-  { code: "131", number: "11", color: "#1E90FF", destination: "Clifton, via Meadows" },
-  { code: "132", number: "11A", color: "#1E90FF", destination: "Clifton, via Trent Bridge" },
-  { code: "141", number: "35", color: "#FF4500", destination: "Beeston, via Queens Road" },
-  { code: "142", number: "35B", color: "#FF4500", destination: "Beeston, via Wollaton Vale" },
-  { code: "151", number: "56", color: "#32CD32", destination: "Sherwood, via Carlton Road" },
-  { code: "152", number: "56A", color: "#32CD32", destination: "Sherwood, via Porchester Road" },
-  { code: "161", number: "77", color: "#FF1493", destination: "Arnold, via Bestwood Park" },
-  { code: "162", number: "77A", color: "#FF1493", destination: "Arnold, via Redhill Lane" },
-  { code: "171", number: "88", color: "#FFD700", destination: "Meadows, via London Road" },
-  { code: "172", number: "88A", color: "#FFD700", destination: "Meadows, via Clifton Lane" },
-  { code: "181", number: "34", color: "#FF6347", destination: "Wollaton, via Beeston Lane" },
-  { code: "182", number: "34A", color: "#FF6347", destination: "Wollaton, via University Boulevard" },
-  { code: "191", number: "40", color: "#00CED1", destination: "West Bridgford, via Wilford Lane" },
-  { code: "192", number: "40A", color: "#00CED1", destination: "West Bridgford, via Trent Bridge" },
-  { code: "201", number: "50", color: "#FF69B4", destination: "Daybrook, via Arnold Lane" },
-  { code: "202", number: "50A", color: "#FF69B4", destination: "Daybrook, via Nottingham Road" },
-  { code: "211", number: "63", color: "#1E90FF", destination: "Aspley, via Bulwell Lane" },
-  { code: "212", number: "63A", color: "#1E90FF", destination: "Aspley, via Hucknall Road" },
-  { code: "221", number: "68", color: "#FFA500", destination: "Bilborough, via Nuthall Road" },
-  { code: "222", number: "68A", color: "#FFA500", destination: "Bilborough, via Broxtowe Lane" },
-  { code: "231", number: "79", color: "#32CD32", destination: "Radford, via Lenton Lane" },
-  { code: "232", number: "79A", color: "#32CD32", destination: "Radford, via University Boulevard" },
-  { code: "233", number: "45", color: "red", destination: "Carlton, via Colwick Road" },
-  { code: "234", number: "45A", color: "red", destination: "Carlton, via Netherfield" },
-  { code: "235", number: "45B", color: "red", destination: "Carlton, via Sneinton" },
-  { code: "000", number: "", color: "gray", destination: "Not in Service" },
-  { code: "999", number: "", color: "blue", destination: "Police On Board!"},
 
+// To 
+
+  { code: "124", number: "24", color: "#a868c5", destination: "Victoria Retail Pk"},
+  { code: "125", number: "25", color: "#a868c5", destination: "Arnold, Front Street"},
+  { code: "126", number: "26", color: "#a868c5", destination: "Southwell, Hillside Drive"},
+  { code: "127", number: "27", color: "#a868c5", destination: "Carlton, Elmhurst Avenue"},
+
+  { code: "243", number: "43", color: "red", destination: "Harrogate Rd, Langdale Rd"},
+  { code: "244", number: "44", color: "red", destination: "Gedling, Wollaton Ave"},
+  { code: "245", number: "45", color: "red", destination: "Rivendell, Cherry Blossom Rd"},
+
+  { code: "370", number: "70", color: "yellow", destination: "Bulwell, Morrisons Car Pk"},
+  { code: "371", number: "71", color: "yellow", destination: "Bulwell, Morrisons Car Pk"},
+  { code: "372", number: "70B", color: "yellow", destination: "Bulwell, Bus Station"},
+  { code: "373", number: "71B", color: "yellow", destination: "Bulwell, Bus Station"},
+  { code: "368", number: "68", color: "yellow", destination: "Hempshill La, Northern Cemetery"},
+  { code: "369", number: "69", color: "yellow", destination: "Hoewood Rd, Bardney Drive"},
+
+  { code: "411", number: "1", color: "Navy", destination: "Clifton (Clifton Lane)"},
+  { code: "413", number: "3", color: "Navy", destination: "Clifton (Green Lane)"},
+  { code: "414", number: "4", color: "Navy", destination: "NTU City Campus - Wilford Lane"},
+  { code: "448", number: "48", color: "Navy", destination: "Clifton (Nobel Road)"}, 
+  { code: "449", number: "49", color: "Navy", destination: "Boots (Beeston)"}, 
+
+  { code: "515", number: "5", color: "Green", destination: "Edwalton"},
+  { code: "516", number: "6", color: "Green", destination: "Gamston (Morrisons)"},
+  { code: "517", number: "7", color: "Green", destination: "Gamston (Morrisons)"},
+  { code: "518", number: "8", color: "Green", destination: "Wilford Hill & Compton Acres"},
+  { code: "519", number: "9", color: "Green", destination: "Compton Acres & Wilford Hill"},
+  { code: "520", number: "10", color: "Green", destination: "Ruddington"},
+  { code: "521", number: "11", color: "Green", destination: "Cropwell Bishop"},
+  { code: "590", number: "90", color: "Green", destination: "Fernwood, via Newark"},
+
+  { code: "615", number: "15", color: "#935e3a", destination: "Rise Park"},
+  { code: "616", number: "16", color: "#935e3a", destination: "Rise Park"},
+  { code: "617", number: "17", color: "#935e3a", destination: "Hucknall Road - Bulwell"},
+
+  { code: "728", number: "28", color: "#da487e", destination: "Bilborough, via Ilkeston Road, Beechdale"},
+  { code: "730", number: "30", color: "#da487e", destination: "Ilkeston Road - Wollaton"},
+
+  { code: "734", number: "34", color: "#e37222", destination: "University Park Campus"},
+  { code: "736", number: "36", color: "#e37222", destination: "Chilwell (Inham Nook)"},
+
+  { code: "839", number: "39", color: "#00a1de", destination: "Thorneywood - Carlton Valley"},
+  { code: "840", number: "40", color: "#00a1de", destination: "Edwards Lane Estate"},
+  { code: "841", number: "41", color: "#00a1de", destination: "St Ann's"},
+  { code: "842", number: "42", color: "#00a1de", destination: "Abbotsford Drive - St Ann's"},
+
+  { code: "853", number: "53", color: "gray", destination: "Arnold - Clifton (Hartness Road)"},
+  { code: "854", number: "54", color: "gray", destination: "Clifton (Hartness Road) - QMC"},
+  { code: "802", number: "A2", color: "gray", destination: "Rise Park - Valley Road - Aspley Schools"},
+
+
+  
+
+
+  // Nottingam Return
 
 ];
 
-let index = 0;
+
+let index = 1;
 
 const routeNumber = document.getElementById("routeNumber");
 const destinationText = document.getElementById("destinationText");
@@ -226,7 +254,7 @@ function updateBlind() {
   // Use Web Speech API to speak the destination
 if ('speechSynthesis' in window) {
   const utterance = new SpeechSynthesisUtterance(
-    `This is.. ${routeNumber.textContent} to.. ${destinationText.textContent}`
+    `This is.. ${routeNumber.textContent} to.. ${destinationText.textContent} .. Please . ensure you have purchased a ticket before bording, thank you!`
   );
   utterance.lang = 'en-US'; // language
   utterance.rate = 1;       // speed
@@ -290,7 +318,7 @@ window.addEventListener("click", () => routeInput.focus());
 window.addEventListener("keydown", () => routeInput.focus());
 
 // Initial display
-updateBlind();
+
 
 const typeCodeBtn = document.getElementById("typeCodeBtn");
 
