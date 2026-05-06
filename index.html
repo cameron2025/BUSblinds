@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Destination Blind with Route Codes</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #222;
+    font-family: 'Arial', sans-serif;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  .blind-container {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    max-width: 700px;
+    height: 120px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    color: white;
+    text-align: center;
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+
+    background: linear-gradient(145deg, #111 0%, #333 100%);
+    border: 5px solid #555;
+    box-shadow: 
+      inset 0 4px 6px rgba(255, 255, 255, 0.1),
+      inset 0 -4px 6px rgba(0, 0, 0, 0.5),
+      0 8px 15px rgba(0, 0, 0, 0.5);
+  }
+
+  .route-number {
+    width: 15%;
+    min-width: 70px;
+    height: 80%;
+    margin-left: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #bf67c2 0%, #8b3fae 100%);
+    box-shadow: 
+      inset 0 3px 6px rgba(255,255,255,0.2), 
+      inset 0 -3px 6px rgba(0,0,0,0.4),
+      0 4px 8px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+  }
+
+  .destination {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    margin-left: 5%;
+    transition: color 0.3s ease;
+    font-size: 0.9em; /* smaller on mobile */
+  }
+
+  .route-code-display {
+    margin-top: 10px;
+    font-size: 1.2em;
+    padding: 5px 10px;
+    border: 2px solid #555;
+    border-radius: 5px;
+    background-color: #333;
+    color: #0f0;
+    min-width: 80px;
+    text-align: center;
+    font-family: monospace;
+  }
+
+  button {
+    font-size: 1em;
+    padding: 10px 20px;
+    cursor: pointer;
+    background: #444;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-top: 15px;
+  }
+
+  button:hover {
+    background: #666;
+  }
+
+  #routeInput {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 480px) {
+    .blind-container {
+      flex-direction: column;
+      height: auto;
+      font-size: 1.8em;
+      padding: 10px 0;
+    }
+    .route-number {
+      width: 50%;
+      margin: 0 auto 10px;
+    }
+    .destination {
+      margin-left: 0;
+      text-align: center;
+      font-size: 1em;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="blind-container" id="blind">
+  <div class="route-number" id="routeNumber">26</div>
+  <div class="destination">
+    <div class="scrolling-text" id="destinationText">Welcome to Bus Station</div>
+  </div>
+</div>
+
+<div class="route-code-display" id="routeCodeDisplay">---</div>
+
+<button onclick="nextRoute()">Next Route</button>
+<input type="text" id="routeInput" maxlength="3" autofocus>
+
+<script>
+const routes = [
+  { code: "122", number: "26", color: "#a868c5", destination: "Southwell" },
+  { code: "123", number: "26A", color: "#a868c5", destination: "Southwell, NTU Campus" },
+  { code: "145", number: "71B", color: "#FFD700", destination: "Bulwell, via Basford College Campus" },
+  { code: "131", number: "11", color: "#1E90FF", destination: "Clifton, via Meadows" },
+  { code: "132", number: "11A", color: "#1E90FF", destination: "Clifton, via Trent Bridge" },
+  { code: "141", number: "35", color: "#FF4500", destination: "Beeston, via Queens Road" },
+  { code: "142", number: "35B", color: "#FF4500", destination: "Beeston, via Wollaton Vale" },
+  { code: "151", number: "56", color: "#32CD32", destination: "Sherwood, via Carlton Road" },
+  { code: "152", number: "56A", color: "#32CD32", destination: "Sherwood, via Porchester Road" },
+  { code: "161", number: "77", color: "#FF1493", destination: "Arnold, via Bestwood Park" },
+  { code: "162", number: "77A", color: "#FF1493", destination: "Arnold, via Redhill Lane" },
+  { code: "171", number: "88", color: "#FFD700", destination: "Meadows, via London Road" },
+  { code: "172", number: "88A", color: "#FFD700", destination: "Meadows, via Clifton Lane" },
+  { code: "181", number: "34", color: "#FF6347", destination: "Wollaton, via Beeston Lane" },
+  { code: "182", number: "34A", color: "#FF6347", destination: "Wollaton, via University Boulevard" },
+  { code: "191", number: "40", color: "#00CED1", destination: "West Bridgford, via Wilford Lane" },
+  { code: "192", number: "40A", color: "#00CED1", destination: "West Bridgford, via Trent Bridge" },
+  { code: "201", number: "50", color: "#FF69B4", destination: "Daybrook, via Arnold Lane" },
+  { code: "202", number: "50A", color: "#FF69B4", destination: "Daybrook, via Nottingham Road" },
+  { code: "211", number: "63", color: "#1E90FF", destination: "Aspley, via Bulwell Lane" },
+  { code: "212", number: "63A", color: "#1E90FF", destination: "Aspley, via Hucknall Road" },
+  { code: "221", number: "68", color: "#FFA500", destination: "Bilborough, via Nuthall Road" },
+  { code: "222", number: "68A", color: "#FFA500", destination: "Bilborough, via Broxtowe Lane" },
+  { code: "231", number: "79", color: "#32CD32", destination: "Radford, via Lenton Lane" },
+  { code: "232", number: "79A", color: "#32CD32", destination: "Radford, via University Boulevard" },
+  { code: "233", number: "45", color: "red", destination: "Nottingham → Carlton, via Colwick Road" },
+  { code: "234", number: "45A", color: "red", destination: "Nottingham → Carlton, via Netherfield" },
+  { code: "235", number: "45B", color: "red", destination: "Nottingham → Carlton, via Sneinton" },
+  { code: "000", number: "0", color: "gray", destination: "Not in Service" },
+];
+
+let index = 28;
+
+const routeNumber = document.getElementById("routeNumber");
+const destinationText = document.getElementById("destinationText");
+const routeInput = document.getElementById("routeInput");
+const routeCodeDisplay = document.getElementById("routeCodeDisplay");
+
+function updateBlind() {
+  const route = routes[index];
+
+  // Special case for "000"
+const hiddenCodes = ["000"]; // add more as needed
+
+if (hiddenCodes.includes(route.code)) {
+    routeNumber.style.display = "none";
+    destinationText.textContent = route.destination;
+    destinationText.style.color = route.color;
+} else {
+    routeNumber.style.display = "flex";
+    routeNumber.textContent = route.number;
+    destinationText.textContent = route.destination;
+    routeNumber.style.background = route.color;
+    destinationText.style.color = route.color;
+}
+}
+
+// Show typed route code
+routeInput.addEventListener("input", () => {
+  routeCodeDisplay.textContent = routeInput.value.padEnd(3, "-");
+});
+
+// Capture Enter key to go to route
+routeInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    const code = routeInput.value;
+    const foundIndex = routes.findIndex(r => r.code === code);
+    if (foundIndex !== -1) {
+      index = foundIndex;
+      updateBlind();
+    } else {
+      alert(code + " Route code not found!");
+    }
+    routeInput.value = "";
+    routeCodeDisplay.textContent = "---";
+  }
+});
+
+function nextRoute() {
+  index = (index + 1) % routes.length;
+  updateBlind();
+}
+
+// Keep focus on hidden input
+window.addEventListener("click", () => routeInput.focus());
+window.addEventListener("keydown", () => routeInput.focus());
+
+// Initial display
+updateBlind();
+</script>
+
+</body>
+</html>
