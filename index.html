@@ -103,6 +103,10 @@
     pointer-events: none;
   }
 
+  .mb {
+    display: none;
+  }
+
   /* Responsive adjustments */
   @media (max-width: 480px) {
     .blind-container {
@@ -120,6 +124,10 @@
       text-align: center;
       font-size: 1em;
     }
+
+    .mb {
+      display: block;
+    }
   }
 </style>
 </head>
@@ -136,6 +144,7 @@
 
 <button onclick="nextRoute()">Next Route</button>
 <input type="text" id="routeInput" maxlength="3" autofocus>
+<button class="mb" id="submitCodeBtn">Go</button>
 
 <script>
 const routes = [
@@ -215,6 +224,20 @@ routeInput.addEventListener("keydown", function(event) {
     routeInput.value = "";
     routeCodeDisplay.textContent = "---";
   }
+});
+
+
+document.getElementById("submitCodeBtn").addEventListener("click", () => {
+  const code = routeInput.value;
+  const foundIndex = routes.findIndex(r => r.code === code);
+  if (foundIndex !== -1) {
+    index = foundIndex;
+    updateBlind();
+  } else {
+    alert(code + " Route code not found!");
+  }
+  routeInput.value = "";
+  routeCodeDisplay.textContent = "---";
 });
 
 function nextRoute() {

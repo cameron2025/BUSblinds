@@ -1,0 +1,28 @@
+122 - 26 - Southwell
+123 - 26A - Southwell, NTU Campus
+145 - 71B - Bulwell, via Basford College Campus
+131 - 11 - Clifton, via Meadows
+132 - 11A - Clifton, via Trent Bridge
+141 - 35 - Beeston, via Queens Road
+142 - 35B - Beeston, via Wollaton Vale
+151 - 56 - Sherwood, via Carlton Road
+152 - 56A - Sherwood, via Porchester Road
+161 - 77 - Arnold, via Bestwood Park
+162 - 77A - Arnold, via Redhill Lane
+171 - 88 - Meadows, via London Road
+172 - 88A - Meadows, via Clifton Lane
+181 - 34 - Wollaton, via Beeston Lane
+182 - 34A - Wollaton, via University Boulevard
+191 - 40 - West Bridgford, via Wilford Lane
+192 - 40A - West Bridgford, via Trent Bridge
+201 - 50 - Daybrook, via Arnold Lane
+202 - 50A - Daybrook, via Nottingham Road
+211 - 63 - Aspley, via Bulwell Lane
+212 - 63A - Aspley, via Hucknall Road
+221 - 68 - Bilborough, via Nuthall Road
+222 - 68A - Bilborough, via Broxtowe Lane
+231 - 79 - Radford, via Lenton Lane
+232 - 79A - Radford, via University Boulevard
+233 - 45 - Nottingham → Carlton, via Colwick Road
+234 - 45A - Nottingham → Carlton, via Netherfield
+235 - 45B - Nottingham → Carlton, via Sneinton
