@@ -128,6 +128,21 @@
     .mb {
       display: block;
     }
+
+#routeInput.mobile-active {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  width: 80%;
+  font-size: 1.2em;
+  padding: 5px;
+  margin-top: 10px;
+  border-radius: 5px;
+  border: 2px solid #555;
+  background-color: #333;
+  color: #0f0;
+  text-align: center;
+}
   }
 </style>
 </head>
@@ -145,6 +160,7 @@
 <button onclick="nextRoute()">Next Route</button>
 <input type="text" id="routeInput" maxlength="3" autofocus>
 <button class="mb" id="submitCodeBtn">Go</button>
+<button id="typeCodeBtn" class="mb">Type Route Code</button>
 
 <script>
 const routes = [
@@ -230,14 +246,20 @@ routeInput.addEventListener("keydown", function(event) {
 document.getElementById("submitCodeBtn").addEventListener("click", () => {
   const code = routeInput.value;
   const foundIndex = routes.findIndex(r => r.code === code);
+
   if (foundIndex !== -1) {
     index = foundIndex;
     updateBlind();
   } else {
     alert(code + " Route code not found!");
   }
+
+  // Clear input and route display
   routeInput.value = "";
   routeCodeDisplay.textContent = "---";
+
+  // Hide input after pressing Go
+  routeInput.classList.remove("mobile-active");
 });
 
 function nextRoute() {
@@ -251,6 +273,15 @@ window.addEventListener("keydown", () => routeInput.focus());
 
 // Initial display
 updateBlind();
+
+const typeCodeBtn = document.getElementById("typeCodeBtn");
+
+typeCodeBtn.addEventListener("click", () => {
+  // Show input and focus to open keyboard
+  routeInput.classList.add("mobile-active");
+  routeInput.focus();
+});
+
 </script>
 
 </body>
